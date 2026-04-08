@@ -1,0 +1,197 @@
+{
+    "class_ref": "JSS1A",
+    "subject": "BUSINESS STUDIES",
+    "term": "First Term",
+    "students": [
+        {
+            "fullname": "OWOLABI PELUMI SAMUEL",
+            "subject": "BUSINESS STUDIES",
+            "first_ca": "21",
+            "exam": "22",
+            "total": "43",
+            "gender": "Male",
+            "class_name": "JSS1A",
+            "session": "2023\/2024",
+            "term": "First Term"
+        },
+        {
+            "fullname": "POLYCARP CHIKE",
+            "subject": "BUSINESS STUDIES",
+            "first_ca": "23",
+            "exam": "44",
+            "total": "67",
+            "gender": "Male",
+            "class_name": "JSS1A",
+            "session": "2023\/2024",
+            "term": "First Term"
+        }
+    ]
+}2025-03-12 10:21:38
+{
+    "class_ref": "JSS1A",
+    "subject": "C C A 1 (FINE ART)",
+    "term": "First Term",
+    "students": [
+        {
+            "fullname": "ADEJUYIGBE ADESEWA ELIZABETH",
+            "subject": "C C A 1 (FINE ART)",
+            "first_ca": "21",
+            "exam": "33",
+            "total": "54",
+            "gender": "Female",
+            "class_name": "JSS1A",
+            "session": "2023\/2024",
+            "term": "First Term"
+        },
+        {
+            "fullname": "POLYCARP CHIKE",
+            "subject": "C C A 1 (FINE ART)",
+            "first_ca": "20",
+            "exam": "31",
+            "total": "51",
+            "gender": "Male",
+            "class_name": "JSS1A",
+            "session": "2023\/2024",
+            "term": "First Term"
+        }
+    ]
+}
+2025-03-12 10:23:07
+{
+    "class_ref": "JSS1A",
+    "subject": "C C A 1 (FINE ART)",
+    "term": "First Term",
+    "students": [
+        {
+            "fullname": "ADEJUYIGBE ADESEWA ELIZABETH",
+            "subject": "C C A 1 (FINE ART)",
+            "first_ca": "21",
+            "exam": "33",
+            "total": "54",
+            "gender": "Female",
+            "class_name": "JSS1A",
+            "session": "2023\/2024",
+            "term": "First Term"
+        },
+        {
+            "fullname": "POLYCARP CHIKE",
+            "subject": "C C A 1 (FINE ART)",
+            "first_ca": "20",
+            "exam": "31",
+            "total": "51",
+            "gender": "Male",
+            "class_name": "JSS1A",
+            "session": "2023\/2024",
+            "term": "First Term"
+        }
+    ]
+}
+2025-03-12 10:45:33
+{
+    "class_ref": "JSS1A",
+    "subject": "ENGLISH",
+    "term": "First Term",
+    "students": [
+        {
+            "fullname": "POLYCARP CHIKE",
+            "subject": "ENGLISH",
+            "first_ca": "25",
+            "exam": "56",
+            "total": "81",
+            "gender": "Male",
+            "class_name": "JSS1A",
+            "session": "2023 \/ 2024",
+            "term": "First Term"
+        }
+    ]
+}
+2025-03-12 10:59:57
+{
+    "class_ref": "JSS1A",
+    "subject": "C C A 2 (MUSIC)",
+    "term": "First Term",
+    "students": [
+        {
+            "fullname": "ADEPOJU SUCCESS OLAMIDE",
+            "subject": "C C A 2 (MUSIC)",
+            "first_ca": "14",
+            "exam": "44",
+            "total": "58",
+            "gender": "Female",
+            "class_name": "JSS1",
+            "session": "2023 \/ 2024",
+            "term": "First Term"
+        },
+        {
+            "fullname": "POLYCARP CHIKE",
+            "subject": "C C A 2 (MUSIC)",
+            "first_ca": "24",
+            "exam": "34",
+            "total": "58",
+            "gender": "Male",
+            "class_name": "JSS1",
+            "session": "2023 \/ 2024",
+            "term": "First Term"
+        }
+    ]
+}
+2025-03-12 11:00:43
+{
+    "class_ref": "JSS1A",
+    "subject": "C C A 2 (MUSIC)",
+    "term": "First Term",
+    "students": [
+        {
+            "fullname": "ADEPOJU SUCCESS OLAMIDE",
+            "subject": "C C A 2 (MUSIC)",
+            "first_ca": "14",
+            "exam": "44",
+            "total": "58",
+            "gender": "Female",
+            "class_name": "JSS1",
+            "session": "2023 \/ 2024",
+            "term": "First Term"
+        },
+        {
+            "fullname": "POLYCARP CHIKE",
+            "subject": "C C A 2 (MUSIC)",
+            "first_ca": "24",
+            "exam": "34",
+            "total": "58",
+            "gender": "Male",
+            "class_name": "JSS1",
+            "session": "2023 \/ 2024",
+            "term": "First Term"
+        }
+    ]
+}
+2025-03-12 11:01:14
+{
+    "class_ref": "JSS1A",
+    "subject": "C C A 2 (MUSIC)",
+    "term": "First Term",
+    "students": [
+        {
+            "fullname": "ADEPOJU SUCCESS OLAMIDE",
+            "subject": "C C A 2 (MUSIC)",
+            "first_ca": "14",
+            "exam": "44",
+            "total": "58",
+            "gender": "Female",
+            "class_name": "JSS1",
+            "session": "2023 \/ 2024",
+            "term": "First Term"
+        },
+        {
+            "fullname": "POLYCARP CHIKE",
+            "subject": "C C A 2 (MUSIC)",
+            "first_ca": "24",
+            "exam": "34",
+            "total": "58",
+            "gender": "Male",
+            "class_name": "JSS1",
+            "session": "2023 \/ 2024",
+            "term": "First Term"
+        }
+    ]
+}
