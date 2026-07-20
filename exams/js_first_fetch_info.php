@@ -20,7 +20,7 @@ $stud_class = $row['class'];
 <div class="card-body" id="last_hide">
 
     <!-- ==========Student Info  Section ========== -->
-    
+
 
     <table class="table  shadow  table-bordered mt-1  me-4 text-center" style=" width: 100%; margin-left:10px;">
         <thead class="bg-primary text-white">
@@ -46,7 +46,7 @@ $stud_class = $row['class'];
                     <?php error_reporting(0) ?>
                 </td>
                 <td> <input type="text" id="class_ref" class="form-control text-center" readonly
-                        value="<?php echo $row['class_ref'] ?>" name = "class_ref">
+                        value="<?php echo $row['class_ref'] ?>" name="class_ref">
                     <?php error_reporting(0) ?>
                 </td>
                 <!--  -->
@@ -87,7 +87,7 @@ $stud_class = $row['class'];
                         $junior = 'Junior';
                         $query = mysqli_query($con, "select * from subject   where sect='$junior' order by subject asc") or die(mysqli_error($con));
                         while ($row = mysqli_fetch_array($query)) {
-                            ?>
+                        ?>
                             <option class="form-control" value="<?php echo $row['subject']; ?>"><?php echo $row['subject']; ?></option>
                         <?php } ?>
                     </select> </td>
@@ -105,7 +105,7 @@ $stud_class = $row['class'];
                         class="btn btn-success add_subject btn-md shadow text-white "> Add Subject</button></td>
             </tr>
 
-                            
+
         </tbody>
     </table>
     <!-- ========== End Section ========== -->
@@ -210,7 +210,7 @@ $stud_class = $row['class'];
                 <th colspan="2">Average Score: <span id="average"></span></th>
                 <th colspan="2"><b>Percentage Average Score: <span id="percentage"></span>%</b></th>
             </tr>
-            
+
         </tfoot>
         </tbody>
         <div class="card-body mt-5 bg-secondary p-2 text-white rounded">
@@ -232,7 +232,7 @@ $stud_class = $row['class'];
                                 <?php
                                 $query2 = mysqli_query($con, "select * from teacher_remark order by remark asc") or die(mysqli_error($con));
                                 while ($row2 = mysqli_fetch_array($query2)) {
-                                    ?>
+                                ?>
                                     <option class="form-control" value="<?php echo $row2['remark']; ?>"><?php echo $row2['remark']; ?></option>
                                 <?php } ?>
                             </select> &nbsp;&nbsp;&nbsp;
@@ -245,14 +245,12 @@ $stud_class = $row['class'];
                                 if ($t_remark !== "") {
                                     echo "<input hidden class='t_remark' type='text' value='$t_remark' >";
                                     echo "<span class='bg-white pl-2 pr-2'><i class='mdi mdi-adjust text-success text-xl' title=' $t_remark'></i></span>";
-                                    } else {
-                                    echo "<span class='bg-white pl-2 pr-2' ><i class='mdi mdi-adjust text-danger text-xl'></i></span>";
-
-                                    }
                                 } else {
-                                echo "<span class='bg-white pl-2 pr-2' ><i class='mdi mdi-adjust text-danger text-xl'></i></span>";
-
+                                    echo "<span class='bg-white pl-2 pr-2' ><i class='mdi mdi-adjust text-danger text-xl'></i></span>";
                                 }
+                            } else {
+                                echo "<span class='bg-white pl-2 pr-2' ><i class='mdi mdi-adjust text-danger text-xl'></i></span>";
+                            }
                             ?>
 
 
@@ -268,7 +266,7 @@ $stud_class = $row['class'];
                                 <?php
                                 $query2 = mysqli_query($con, "select * from principal_remark order by remark asc") or die(mysqli_error($con));
                                 while ($row2 = mysqli_fetch_array($query2)) {
-                                    ?>
+                                ?>
                                     <option class="form-control" value="<?php echo $row2['remark']; ?>"><?php echo $row2['remark']; ?></option>
                                 <?php } ?>
                             </select>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -281,13 +279,12 @@ $stud_class = $row['class'];
                                 if ($p_remark !== "") {
                                     echo "<input class='p_remark' hidden type='text' value='$p_remark'>";
                                     echo "<span class='bg-white pl-2 pr-2' ><i class='mdi mdi-adjust text-success text-xl' title=' $p_remark'></i></span>";
-                                    } else {
-                                    echo "<span class='bg-white pl-2 pr-2' ><i class='mdi mdi-adjust text-danger text-xl'></i></span>";
-                                    }
-
                                 } else {
-                                echo "<span class='bg-white pl-2 pr-2' ><i class='mdi mdi-adjust text-danger text-xl'></i></span>";
+                                    echo "<span class='bg-white pl-2 pr-2' ><i class='mdi mdi-adjust text-danger text-xl'></i></span>";
                                 }
+                            } else {
+                                echo "<span class='bg-white pl-2 pr-2' ><i class='mdi mdi-adjust text-danger text-xl'></i></span>";
+                            }
 
 
                             ?>
@@ -308,31 +305,30 @@ $stud_class = $row['class'];
                 </tbody>
             </table>
         </div>
-        
+
 
         <div class="text-center" id="last">
             <button type="submit" id="save_result"
                 class="btn shadow-lg p-3 text-lg  btn-lg text-white w-50 mb-3 btn-success">Submit</button>
         </div>
-        
+
 
 
         <script>
             var tdCount = $('.subject_list tr').length;
             if (tdCount < 1) {
                 $("#save_result").attr("disabled", true);
-            }
-            else {
+            } else {
                 $("#save_result").attr("disabled", false);
             }
             $('#td_count').text(tdCount); // Update the count in the <span> element
             var count = tdCount * 100;
             $('#count').text(count);
             // Update the count in the <span> element
-            $(document).ready(function () {
+            $(document).ready(function() {
                 getdata();
 
-                $('.add_subject').click(function (e) {
+                $('.add_subject').click(function(e) {
 
                     e.preventDefault();
 
@@ -356,8 +352,7 @@ $stud_class = $row['class'];
                             icon: "warning",
                             button: "Ok",
                         });
-                    }
-                    else {
+                    } else {
                         $.ajax({
                             type: "POST",
                             url: "../exams/js_first_add_subject.php",
@@ -377,7 +372,7 @@ $stud_class = $row['class'];
                                 'gen_remark': gen_remark,
                                 'username': username,
                             },
-                            success: function (response) {
+                            success: function(response) {
                                 if (response === "success") {
                                     toastr.success("Successfully Added", "Operation Status", {
                                         timeOut: 5e3,
@@ -397,8 +392,7 @@ $stud_class = $row['class'];
                                         hideMethod: "fadeOut",
                                         tapToDismiss: !1,
                                     });
-                                }
-                                else if (response == "fail") {
+                                } else if (response == "fail") {
                                     toastr.error("This Subject had been Already Existed.", "Operation Status", {
                                         timeOut: 5e3,
                                         closeButton: !0,
@@ -417,8 +411,7 @@ $stud_class = $row['class'];
                                         hideMethod: "fadeOut",
                                         tapToDismiss: !1,
                                     });
-                                }
-                                else {
+                                } else {
                                     toastr.error("Something is Wrong", "Operation Status", {
                                         timeOut: 5e3,
                                         closeButton: !0,
@@ -453,7 +446,7 @@ $stud_class = $row['class'];
                     }
                 })
             })
-            $('.subject_list').on('click', '.btn-del', function () {
+            $('.subject_list').on('click', '.btn-del', function() {
                 var row = $(this).closest('tr');
                 var id = row.find('td:first').text(); // Assuming the ID is in the first column
                 // Make an AJAX call to delete the record
@@ -463,7 +456,7 @@ $stud_class = $row['class'];
                     data: {
                         id: id
                     },
-                    success: function (response) {
+                    success: function(response) {
                         if (response === "success") {
                             toastr.success("Successfully Deleted", "Operation Status", {
                                 timeOut: 5e3,
@@ -483,8 +476,7 @@ $stud_class = $row['class'];
                                 hideMethod: "fadeOut",
                                 tapToDismiss: !1,
                             });
-                        }
-                        else {
+                        } else {
                             toastr.error("Something is Wrong", "Operation Status", {
                                 timeOut: 5e3,
                                 closeButton: !0,
@@ -511,7 +503,7 @@ $stud_class = $row['class'];
                         row.remove();
                         // Calculate the total sum
                         var totalSum = 0;
-                        $('.subject_list .totaled').each(function () {
+                        $('.subject_list .totaled').each(function() {
                             var cellText = $(this).text();
                             var cellValue = parseFloat(cellText);
 
@@ -523,8 +515,7 @@ $stud_class = $row['class'];
                         var tdCount = $('.subject_list tr').length;
                         if (tdCount < 1) {
                             $("#save_result").attr("disabled", true);
-                        }
-                        else {
+                        } else {
                             $("#save_result").attr("disabled", false);
                         }
                         $('#td_count').text(tdCount); // Update the count in the <span> element
@@ -539,49 +530,47 @@ $stud_class = $row['class'];
                         $('#percentage').text(percentage);
                         $('#average').text(average);
                         // Hide the message after 5 seconds
-                        setTimeout(function () {
+                        setTimeout(function() {
                             $('.show-message').empty();
                         }, 5000);
                     }
                 });
             });
-            $(document).ready(function () {
-                $("#first,#exam").keyup(function () {
+            $(document).ready(function() {
+                $("#first,#exam").keyup(function() {
                     var total = 0;
                     var all = $("#first,#exam,#total,#grade,#remark");
                     var x = Number($("#first").val());
                     if (x > 30) {
                         $("#first").val('');
-                    }
-                    else if (x > 30) {
+                    } else if (x > 30) {
                         $("#total").val("");
                         $("#grade").val("");
                         $("#remark").val("");
 
                     }
-                   /*  var y = Number($("#second").val());
-                    if (y > 30) {
-                        $("#second").val('');
-                        $("#grade").val('');
-                        $("#remark").val('');
+                    /*  var y = Number($("#second").val());
+                     if (y > 30) {
+                         $("#second").val('');
+                         $("#grade").val('');
+                         $("#remark").val('');
 
-                    }
-                    else if (y > 30) {
+                     }
+                     else if (y > 30) {
 
-                        $("#total").val("");
-                        $("#grade").val("");
-                        $("#remark").val("");
+                         $("#total").val("");
+                         $("#grade").val("");
+                         $("#remark").val("");
 
-                    }
-                    else {
-                    } */
+                     }
+                     else {
+                     } */
                     var z = Number($("#exam").val());
                     if (z > 70) {
                         $("#exam").val('');
                         $("#grade").val('');
 
-                    }
-                    else if (x > 30 || z > 70) {
+                    } else if (x > 30 || z > 70) {
                         $("#total").val("");
                         $("#grade").val("");
                         $("#remark").val("");
@@ -591,14 +580,12 @@ $stud_class = $row['class'];
                         $("#grade").val("");
                         $("#remark").val("");
                         $("#total").val("");
-                    }
-                    else if (x > 30 || z > 70) {
+                    } else if (x > 30 || z > 70) {
                         $("#total").val("");
                         $("#grade").val("");
                         $("#remark").val("");
 
-                    }
-                    else {
+                    } else {
                         var total = x + z;
                         $("#total").val(total);
 
@@ -609,45 +596,37 @@ $stud_class = $row['class'];
                         $("#total").val(0);
                         $("#grade").val("ABS");
                         $("#remark").val("ABS");
-                    }else if(z == 0 || x == 0){
+                    } else if (z == 0 || x == 0) {
                         $("#total").val(0);
                         $("#grade").val("ABS");
                         $("#remark").val("ABS");
-                    }
-                    else if (total <= 100 && total >= 70) {
+                    } else if (total <= 100 && total >= 70) {
                         $("#grade").val("A");
                         $("#remark").val("EXCELLENT");
-                        
-                    }
-                    else if (x > 30 || z > 70) {
+
+                    } else if (x > 30 || z > 70) {
                         $("#total").val("");
                         $("#grade").val("");
                         $("#remark").val("");
 
-                    }
-                    else if (total <= 69 && total >= 60) {
+                    } else if (total <= 69 && total >= 60) {
                         $("#grade").val("C");
                         $("#remark").val("VERY GOOD");
-                    }
-                    else if (total <= 59 && total >= 50) {
+                    } else if (total <= 59 && total >= 50) {
                         $("#grade").val("C");
                         $("#remark").val("GOOD");
-                    }
-                    else if (total <= 49 && total >= 40) {
+                    } else if (total <= 49 && total >= 40) {
                         $("#grade").val("P")
                         $("#remark").val("PASSED");
-                    }
-                    else if (total <= 39 && total >= 0) {
+                    } else if (total <= 39 && total >= 0) {
                         $("#grade").val("F");
                         $("#remark").val("FAILED");
-                    }
-                    
-                    else {
+                    } else {
                         $("#grade").val("");
                     }
                 });
             });
-            
+
             function getdata() {
                 var fname = $("#fname").val();
                 var sess = $("#sess").val();
@@ -665,11 +644,11 @@ $stud_class = $row['class'];
                         additionalInfo5: clas,
                         // Add more key-value pairs as needed
                     },
-                    success: function (response) {
+                    success: function(response) {
                         $('.subject_list').empty(); // Clear the table body before populating new data
                         var totalSum = 0; // Initialize the total sum variable
                         var nonZeroTotalCount = 0; // Initialize a counter for non-zero totals
-                        $.each(response, function (key, value) {
+                        $.each(response, function(key, value) {
                             $('.subject_list').append('<tr>' +
                                 '<td hidden>' + value['id'] + '</td>' +
                                 '<td hidden>' + value['fullname'] + '</td>' +
@@ -678,8 +657,24 @@ $stud_class = $row['class'];
                                 '<td hidden class="text-center">' + value['second_ca'] + '</td>' +
                                 '<td class="text-center">' + value['exam'] + '</td>' +
                                 '<td class="totaled text-center">' + value['total'] + '</td>' +
-                                '<td class="text-center">' + value['grade'] + '</td>' +
-                                '<td class="text-center">' + value['remark'] + '</td>' +
+                                '<td class="text-center">' + (function(t, g) {
+                                    if (g) return g;
+                                    if (t == 0) return "ABS";
+                                    if (t >= 70) return "A";
+                                    if (t >= 60) return "C";
+                                    if (t >= 50) return "C";
+                                    if (t >= 40) return "P";
+                                    return "F";
+                                })(Number(value['total']), value['grade']) + '</td>' +
+                                '<td class="text-center">' + (function(t, r) {
+                                    if (r) return r;
+                                    if (t == 0) return "ABS";
+                                    if (t >= 70) return "EXCELLENT";
+                                    if (t >= 60) return "VERY GOOD";
+                                    if (t >= 50) return "GOOD";
+                                    if (t >= 40) return "PASSED";
+                                    return "FAILED";
+                                })(Number(value['total']), value['remark']) + '</td>' +
                                 '<td class="text-center">' + value['username'] + '</td>' +
                                 '<td class="ps-2 text-center">' +
                                 '<button type="button" data-toggle="modal" data-target=".bd-example-modal-lg" class="btn btn-md edit_btn text-white shadow btn-success">Edit</button>' +
@@ -688,25 +683,24 @@ $stud_class = $row['class'];
                                 '<button type="button" class="btn btn-danger shadow btn-del btn-md">Delete</button>' +
                                 '</td>' +
                                 '</tr>');
-                                
-                                var totalCellValue = parseFloat(value['total']);
-                                if (!isNaN(totalCellValue)) {
-                                    totalSum += totalCellValue; // Add up the total values
-                                    if (totalCellValue !== 0) {
-                                        nonZeroTotalCount++; // Increment the counter for non-zero totals
-                                    }
+
+                            var totalCellValue = parseFloat(value['total']);
+                            if (!isNaN(totalCellValue)) {
+                                totalSum += totalCellValue; // Add up the total values
+                                if (totalCellValue !== 0) {
+                                    nonZeroTotalCount++; // Increment the counter for non-zero totals
                                 }
+                            }
                         });
 
 
-                         // Display the non-zero total count
+                        // Display the non-zero total count
                         $('#nonZeroTotalCount').text(nonZeroTotalCount);
 
                         var tdCount = $('.subject_list tr').length;
                         if (tdCount < 1) {
                             $("#save_result").attr("disabled", true);
-                        }
-                        else {
+                        } else {
                             $("#save_result").attr("disabled", false);
                         }
                         $('#td_count').text(tdCount); // Update the count in the <span> element
@@ -720,7 +714,7 @@ $stud_class = $row['class'];
                         var average = average_score.toFixed(1);
                         $('#percentage').text(percentage);
                         $('#average').text(average);
-                        setTimeout(function () {
+                        setTimeout(function() {
                             $('.show-message').empty();
                         }, 4000);
                     }
@@ -735,14 +729,14 @@ $stud_class = $row['class'];
                         'term': term,
                         'sess': sess,
                     },
-                    success: function (response) {
+                    success: function(response) {
                         $('.attendance').val(response);
                     }
                 });
             }
             var selectedRow; // Store the selected row for editing
             // Edit button click event
-            $('.subject_list').on('click', '.edit_btn', function () {
+            $('.subject_list').on('click', '.edit_btn', function() {
                 selectedRow = $(this).closest('tr'); // Get the parent row of the clicked button
 
                 // // Get the data from the selected row
@@ -772,7 +766,7 @@ $stud_class = $row['class'];
 
             });
             // Save Changes button click event
-            $('.modal-footer').on('click', '.save_changes_button', function (e) {
+            $('.modal-footer').on('click', '.save_changes_button', function(e) {
                 e.preventDefault();
                 //     Get the updated data from the modal input fields
                 var id = $('#stud_id').val();
@@ -790,14 +784,13 @@ $stud_class = $row['class'];
                 var clas_grade = $('#6th').val();
                 // Get more input fields for other data columns
 
-                if (ca1 === "" || exam === "" ) {
+                if (ca1 === "" || exam === "") {
 
                     $('.modal-message').append('<div class="alert alert-danger role="alert"><button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button><strong>Please Up the Fields below.</strong></div>');
-                    setTimeout(function () {
+                    setTimeout(function() {
                         $('.modal-message').empty();
                     }, 3000);
-                }
-                else {
+                } else {
                     $.ajax({
                         type: "POST",
                         url: "../exams/js_edit_result_first.php",
@@ -817,7 +810,7 @@ $stud_class = $row['class'];
                             'grade': grade,
                             'clas_grade': clas_grade,
                         },
-                        success: function (response) {
+                        success: function(response) {
                             $('#closed').trigger('click');
                             window.scrollTo({
                                 top: 300,
@@ -844,8 +837,7 @@ $stud_class = $row['class'];
                                     hideMethod: "fadeOut",
                                     tapToDismiss: !1,
                                 });
-                            }
-                            else {
+                            } else {
                                 toastr.error("Something is Wrong", "Operation Status", {
                                     timeOut: 5e3,
                                     closeButton: !0,
@@ -870,15 +862,14 @@ $stud_class = $row['class'];
                 }
             });
             // });
-            $(document).ready(function () {
-                $(".1st,.3rd").keyup(function () {
+            $(document).ready(function() {
+                $(".1st,.3rd").keyup(function() {
                     var tota = 0;
                     var all = $(".1st,.3rd,.4th,.5th,.6th");
                     var x = Number($(".1st").val());
                     if (x > 30) {
                         $(".1st").val('');
-                    }
-                    else if (x > 30) {
+                    } else if (x > 30) {
                         $(".4th").val("");
                         $(".5th").val("");
                         $(".6th").val("");
@@ -908,8 +899,7 @@ $stud_class = $row['class'];
                         $(".3rd").val('');
                         $(".5th").val('');
 
-                    }
-                    else if (x > 30 || z > 70) {
+                    } else if (x > 30 || z > 70) {
                         $(".4th").val("");
                         $(".5th").val("");
                         $(".6th").val("");
@@ -922,14 +912,12 @@ $stud_class = $row['class'];
                         $(".6th").val("");
                         $(".4th").val("");
 
-                    }
-                    else if (x > 30 || z > 70) {
+                    } else if (x > 30 || z > 70) {
                         $(".4th").val("");
                         $(".5th").val("");
                         $(".6th").val("");
 
-                    }
-                    else {
+                    } else {
                         var tota = x + z;
                         $(".4th").val(tota);
 
@@ -938,39 +926,31 @@ $stud_class = $row['class'];
                         $(".4th").val("ABS");
                         $(".5th").val("ABS");
                         $(".6th").val("ABS");
-                    }
-                    else if (tota <= 100 && tota >= 70) {
+                    } else if (tota <= 100 && tota >= 70) {
                         $(".5th").val("A");
                         $(".6th").val("EXCELLENT");
-                    }
-                    else if (x > 30 || z > 70) {
+                    } else if (x > 30 || z > 70) {
                         $(".4th").val("");
                         $(".5th").val("");
                         $(".6th").val("");
 
-                    }
-                    else if (tota <= 69 && tota >= 60) {
+                    } else if (tota <= 69 && tota >= 60) {
                         $(".5th").val("C");
                         $(".6th").val("VERY GOOD");
-                    }
-                    else if (tota <= 59 && tota >= 50) {
+                    } else if (tota <= 59 && tota >= 50) {
                         $(".5th").val("C");
                         $(".6th").val("VERY GOOD");
-                    }
-                    else if (tota <= 49 && tota >= 40) {
+                    } else if (tota <= 49 && tota >= 40) {
                         $(".5th").val("P");
                         $(".6th").val("PASSED");
-                    }
-                    else if (tota <= 39 && tota >= 0) {
+                    } else if (tota <= 39 && tota >= 0) {
                         $(".5th").val("F");
                         $(".6th").val("FAILED");
-                    }
-                    else {
+                    } else {
                         $(".5th").val("");
                     }
                 });
             });
-
         </script>
 
 
@@ -978,7 +958,7 @@ $stud_class = $row['class'];
 
         </script>
         <script>
-            $('#save_result').click(function (e) {
+            $('#save_result').click(function(e) {
                 e.preventDefault();
                 var sub_id = $('#sub_id').text();
                 var gender = $('#gender').val();
@@ -1016,7 +996,7 @@ $stud_class = $row['class'];
                         'pre_remark': pre_remark,
                         'score': score,
                     },
-                    success: function (response) {
+                    success: function(response) {
                         console.log(response);
                         if (response === "update") {
                             swal({
@@ -1025,16 +1005,14 @@ $stud_class = $row['class'];
                                 icon: "success",
                                 button: "Ok",
                             });
-                        }
-                        else if (response === "success") {
+                        } else if (response === "success") {
                             swal({
                                 title: "Successfully Stored",
                                 text: "",
                                 icon: "success",
                                 button: "Ok",
                             });
-                        }
-                        else {
+                        } else {
                             swal({
                                 title: "Something is wrong",
                                 text: "",

@@ -976,8 +976,24 @@ $stud_class = $row['class'];
                                 '<td class="text-center">' + term_second + '</td>' + // Display Second Term Total
                                 '<td hidden class="text-center">' + value['actual'] + '</td>' +
                                 '<td class="totaled text-center">' + cumm.toFixed(2) + '</td>' + // Updated cumm calculation
-                                '<td class="text-center">' + value['grade'] + '</td>' +
-                                '<td class="text-center">' + value['remark'] + '</td>' +
+                                '<td class="text-center">' + (function(t, g) {
+                                    if (g) return g;
+                                    if (t == 0) return "ABS";
+                                    if (t >= 70) return "A";
+                                    if (t >= 60) return "C";
+                                    if (t >= 50) return "C";
+                                    if (t >= 40) return "P";
+                                    return "F";
+                                })(cumm, value['grade']) + '</td>' +
+                                '<td class="text-center">' + (function(t, r) {
+                                    if (r) return r;
+                                    if (t == 0) return "ABS";
+                                    if (t >= 70) return "EXCELLENT";
+                                    if (t >= 60) return "VERY GOOD";
+                                    if (t >= 50) return "GOOD";
+                                    if (t >= 40) return "PASSED";
+                                    return "FAILED";
+                                })(cumm, value['remark']) + '</td>' +
                                 '<td class="text-center">' + value['username'] + '</td>' +
                                 '<td class="ps-2 text-center">' +
                                 '<button type="button" data-toggle="modal" data-target=".bd-example-modal-lg" class="btn btn-md edit_btn text-white shadow btn-success">Edit</button>' +
@@ -1009,7 +1025,7 @@ $stud_class = $row['class'];
                         $('#td_count').text(tdCount); // Update the count in the <span> element
                         var count = nonZeroTotalCount * 100;
                         $('#count').text(count);
-                        $('#score').text(totalSum,2); // Update the total sum
+                        $('#score').text(totalSum, 2); // Update the total sum
                         var number = totalSum;
                         var percentage_score = number / count * 100;
                         var percentage = percentage_score.toFixed(2);

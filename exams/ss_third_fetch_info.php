@@ -133,7 +133,7 @@ $stud_class = $row['class'];
     <table class="table editable_table table-bordered mb-4 shadow-lg" width="100%">
 
         <thead class="bg-primary text-white ">
-        <tr>
+            <tr>
                 <th hidden>Student Name
                 </th>
                 <th class="text-center">Subject</th>
@@ -968,32 +968,52 @@ $stud_class = $row['class'];
                         additionalInfo5: clas,
                     },
                     success: function(response) {
-                        $('.subject_list').empty(); // Clear the table body before populating new data
-                        var totalSum = 0; // Initialize the total sum variable
-                        var nonZeroTotalCount = 0; // Initialize a counter for non-zero totals
+                        $('.subject_list').empty();
+                        var totalSum = 0;
+                        var nonZeroTotalCount = 0;
 
                         $.each(response, function(key, value) {
-                            // Parse term_first, term_second, and total to ensure they are numbers
                             var term_first = parseFloat(value['term_first']) || 0;
                             var term_second = parseFloat(value['term_second']) || 0;
                             var total = parseFloat(value['total']) || 0;
                             var cumm = 0;
 
-                            // Compute cumulative (cumm) score based on all three terms
-                            if (term_first === 0 && term_second === 0 && total !== 0) {
-                                cumm = total / 1; // Only total is available
-                            } else if (term_first !== 0 && term_second === 0 && total === 0) {
-                                cumm = term_first / 1; // Only first term is available
-                            } else if (term_first === 0 && term_second !== 0 && total === 0) {
-                                cumm = term_second / 1; // Only second term is available
-                            } else if (term_first !== 0 && term_second !== 0 && total === 0) {
-                                cumm = (term_first + term_second) / 2; // First and second term only
-                            } else if (term_first !== 0 && term_second === 0 && total !== 0) {
-                                cumm = (term_first + total) / 2; // First term and total
-                            } else if (term_first === 0 && term_second !== 0 && total !== 0) {
-                                cumm = (term_second + total) / 2; // Second term and total
-                            } else if (term_first !== 0 && term_second !== 0 && total !== 0) {
-                                cumm = (term_first + term_second + total) / 3; // All three terms available
+                            // Compute cumulative score
+                            var available = [term_first, term_second, total].filter(function(v) {
+                                return v !== 0;
+                            });
+                            if (available.length > 0) {
+                                cumm = available.reduce(function(a, b) {
+                                    return a + b;
+                                }, 0) / available.length;
+                            }
+
+                            // --- Senior Grade calculation (A1, B2, B3 ... F9) ---
+                            var grade = value['grade'];
+                            if (!grade) {
+                                if (cumm == 0) grade = "ABS";
+                                else if (cumm >= 70) grade = "A1";
+                                else if (cumm >= 65) grade = "B2";
+                                else if (cumm >= 60) grade = "B3";
+                                else if (cumm >= 55) grade = "C4";
+                                else if (cumm >= 50) grade = "C5";
+                                else if (cumm >= 45) grade = "C6";
+                                else if (cumm >= 40) grade = "D7";
+                                else grade = "F9";
+                            }
+
+                            // --- Senior Class Grade / Remark ---
+                            var clas_grade = value['remark'] || value['clas_grade'];
+                            if (!clas_grade) {
+                                if (cumm == 0) clas_grade = "ABS";
+                                else if (cumm >= 70) clas_grade = "EXCELLENT";
+                                else if (cumm >= 65) clas_grade = "VERY GOOD";
+                                else if (cumm >= 60) clas_grade = "GOOD";
+                                else if (cumm >= 55) clas_grade = "CREDIT";
+                                else if (cumm >= 50) clas_grade = "CREDIT";
+                                else if (cumm >= 45) clas_grade = "CREDIT";
+                                else if (cumm >= 40) clas_grade = "PASS";
+                                else clas_grade = "FAILED";
                             }
 
                             $('.subject_list').append('<tr>' +
@@ -1004,12 +1024,12 @@ $stud_class = $row['class'];
                                 '<td hidden class="text-center">' + value['second_ca'] + '</td>' +
                                 '<td class="text-center">' + value['exam'] + '</td>' +
                                 '<td class="text-center">' + total + '</td>' +
-                                '<td class="text-center">' + term_first + '</td>' + // Display First Term Total
-                                '<td class="text-center">' + term_second + '</td>' + // Display Second Term Total
+                                '<td class="text-center">' + term_first + '</td>' +
+                                '<td class="text-center">' + term_second + '</td>' +
                                 '<td hidden class="text-center">' + value['actual'] + '</td>' +
-                                '<td class="totaled text-center">' + cumm.toFixed(2) + '</td>' + // Updated cumm calculation
-                                '<td class="text-center">' + value['grade'] + '</td>' +
-                                '<td class="text-center">' + value['remark'] + '</td>' +
+                                '<td class="totaled text-center">' + cumm.toFixed(2) + '</td>' +
+                                '<td class="text-center">' + grade + '</td>' +
+                                '<td class="text-center">' + clas_grade + '</td>' +
                                 '<td class="text-center">' + value['username'] + '</td>' +
                                 '<td class="ps-2 text-center">' +
                                 '<button type="button" data-toggle="modal" data-target=".bd-example-modal-lg" class="btn btn-md edit_btn text-white shadow btn-success">Edit</button>' +
@@ -1021,14 +1041,13 @@ $stud_class = $row['class'];
 
                             var totalCellValue = parseFloat(cumm);
                             if (!isNaN(totalCellValue)) {
-                                totalSum += totalCellValue; // Add up the total values
+                                totalSum += totalCellValue;
                                 if (totalCellValue !== 0) {
-                                    nonZeroTotalCount++; // Increment the counter for non-zero totals
+                                    nonZeroTotalCount++;
                                 }
                             }
                         });
 
-                        // Display the non-zero total count
                         $('#nonZeroTotalCount').text(nonZeroTotalCount);
 
                         var tdCount = $('.subject_list tr').length;
@@ -1038,10 +1057,10 @@ $stud_class = $row['class'];
                             $("#save_result").attr("disabled", false);
                         }
 
-                        $('#td_count').text(tdCount); // Update the count in the <span> element
+                        $('#td_count').text(tdCount);
                         var count = nonZeroTotalCount * 100;
                         $('#count').text(count);
-                        $('#score').text(totalSum, 2); // Update the total sum
+                        $('#score').text(totalSum, 2);
                         var number = totalSum;
                         var percentage_score = number / count * 100;
                         var percentage = percentage_score.toFixed(2);
@@ -1071,9 +1090,6 @@ $stud_class = $row['class'];
                     }
                 });
             }
-
-
-
 
 
             var selectedRow; // Store the selected row for editing
